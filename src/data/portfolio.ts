@@ -31,6 +31,31 @@ export type PortfolioItem = {
 // NUOVO LAVORO: inserire la nuova scheda subito dopo l'apertura dell'array,
 // prima della prima scheda esistente. Non occorre rinumerare o spostare le altre.
 export const portfolioItems: PortfolioItem[] = [
+  {
+    title: "Una contessa imperfetta",
+    author: "Eva Shepherd",
+    collection: "Romanzo Harmony – I Grandi Romanzi Storici",
+    category: "Correzione di bozze",
+    client: "The Bookmakers",
+    year: "2026",
+    desc: "Correzione di bozze editoriale su romanzo pubblicato nella collana Harmony – I Grandi Romanzi Storici (HarperCollins Italia). Intervento mirato alla revisione di ortografia, punteggiatura, refusi e uniformità tipografica, nel rispetto delle norme redazionali della collana.",
+    highlights: ["Inghilterra, 1898", "Lavoro svolto per The Bookmakers"],
+    cover: "/images/portfolio/21_una_contessa_imperfetta.jpg",
+    coverAlt: "Copertina di Una contessa imperfetta di Eva Shepherd",
+  },
+  {
+    title: "Come provocare un conte",
+    author: "Bronwyn Scott",
+    collection: "Romanzo Harmony – I Grandi Romanzi Storici",
+    category: "Correzione di bozze",
+    client: "The Bookmakers",
+    year: "2026",
+    desc: "Correzione di bozze editoriale su romanzo pubblicato nella collana Harmony – I Grandi Romanzi Storici (HarperCollins Italia). Revisione finale del testo con particolare attenzione alla correttezza linguistica, alla punteggiatura e alla coerenza tipografica e redazionale.",
+    highlights: ["Londra, 1826", "Lavoro svolto per The Bookmakers"],
+    cover: "/images/portfolio/22_come_provocare_un_conte.jpg",
+    coverAlt: "Copertina di Come provocare un conte di Bronwyn Scott",
+  },
+
   // Opere aggiunte con il briefing recente: priorità editoriale, non data di pubblicazione.
   {
     title: "Dark Sweet Love",
@@ -93,6 +118,8 @@ export const portfolioItems: PortfolioItem[] = [
     desc: "Intervento di correzione di bozze, finalizzato al perfezionamento linguistico e formale del testo.\n\nIl lavoro ha riguardato la verifica dell'ortografia, della grammatica, della sintassi e della punteggiatura, con particolare attenzione alla fluidità della lettura, alla coerenza espressiva e all'uniformità stilistica, nel pieno rispetto della voce autoriale e delle peculiarità narrative del romanzo.",
     author: "Sylvie De Santis",
     genre: "Romanzo breve di formazione",
+    cover: "/images/portfolio/18_il_custode_del_tempo.jpg",
+    coverAlt: "Copertina di Il Custode del Tempo di Sylvie De Santis",
   },
   {
     title: "Sentieri di carta – Racconti senza confini",

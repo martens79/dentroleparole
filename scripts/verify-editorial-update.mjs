@@ -54,11 +54,23 @@ for (const asset of JSON.parse(fs.readFileSync('docs/copertine-sha256.json','utf
   assert.equal(createHash('sha256').update(fs.readFileSync(asset.file)).digest('hex'),asset.sha256);
 }
 const covered = items.filter(i => /\/\d{2}_/.test(i.cover || ''));
-assert.equal(covered.length,18);
-assert.equal(new Set(covered.map(i => i.cover)).size,18);
+assert.equal(covered.length,21);
+assert.equal(new Set(covered.map(i => i.cover)).size,21);
 for (const i of items) if (i.cover) assert.ok(fs.existsSync('public'+i.cover),i.cover);
 for (const i of covered) assert.ok(i.coverAlt?.length>10);
-assert.equal(exact('Il Custode del Tempo').cover,undefined);
+// Aggiornamento 30/11/2026: copertina de Il Custode del Tempo e due nuovi romanzi Harmony.
+assert.equal(exact('Il Custode del Tempo').cover,'/images/portfolio/18_il_custode_del_tempo.jpg');
+const intro = 'Correzione di bozze editoriale su romanzo pubblicato nella collana Harmony – I Grandi Romanzi Storici (HarperCollins Italia). ';
+for (const [title,author,setting,rest] of [
+  ['Una contessa imperfetta','Eva Shepherd','Inghilterra, 1898','Intervento mirato alla revisione di ortografia, punteggiatura, refusi e uniformità tipografica, nel rispetto delle norme redazionali della collana.'],
+  ['Come provocare un conte','Bronwyn Scott','Londra, 1826','Revisione finale del testo con particolare attenzione alla correttezza linguistica, alla punteggiatura e alla coerenza tipografica e redazionale.'],
+]) {
+  const item = exact(title);
+  assert.deepEqual([item.author,item.client,item.year,item.category],[author,'The Bookmakers','2026','Correzione di bozze']);
+  assert.equal(item.collection, exact('Duello di corteggiamento').collection);
+  assert.deepEqual(item.highlights,[setting,'Lavoro svolto per The Bookmakers']);
+  assert.equal(item.desc, intro + rest, 'descrizione originale: ' + title);
+}
 assert.equal(exact('Percorso di Writing Coaching').cover,undefined);
 assert.equal(exact('Percorso di Writing Coaching').statusLabel,'Collaborazione in corso');
 const respiro = exact('Respiro di un salto invisibile');
@@ -74,7 +86,7 @@ assert.deepEqual(updates.map(i=>'✦ '+i.desc),[
   '✦ Stesura in corso di un romanzo Dark Fantasy Romance per Just Read Edizioni.',
   '✦ Editing narrativo in corso su due romanzi, con interventi strutturali, stilistici e di approfondimento dei personaggi.'
 ]);
-assert.equal(items.length,old.length+16);
+assert.equal(items.length,old.length+18);
 const config = JSON.parse(fs.readFileSync('vercel.json','utf8').replace(/^\uFEFF/,''));
 assert.equal(config.git.deploymentEnabled['work/donatella-21-aggiornamenti-20261104'], false);
-console.log(`PASS: 21 requests; 19 target books (8 Harmony), coaching, 2 exact ticker messages; 18 original images; ${old.length} previous entries preserved/updated -> ${items.length} total.`);
+console.log(`PASS: 21 requests; 19 target books (8 Harmony), coaching, 2 exact ticker messages; 18 original images + 3 covers of 30/11; ${old.length} previous entries preserved/updated -> ${items.length} total.`);
