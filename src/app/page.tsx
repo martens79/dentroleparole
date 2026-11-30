@@ -14,6 +14,7 @@ import PremiumBox from "../components/PremiumBox";
 import PublicationRow from "../components/PublicationRow";
 import Footer from "../components/Footer";
 import ContactForm from "../components/ContactForm";
+import SocialLinks from "@/components/SocialLinks";
 import NewsTicker from "@/components/NewsTicker";
 import FaqAccordion from "@/components/FaqAccordion";
 import PromoPopup from "@/components/PromoPopup";
@@ -489,10 +490,12 @@ export default function Home() {
                   <span className="text-ivory/90">3-5 giorni</span>.
                 </p>
 
-               
+
               </div>
             </div>
           </div>
+
+          <SocialLinks />
         </Section>
 
         <Footer />

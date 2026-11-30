@@ -1,6 +1,8 @@
 
 import NewsletterBox from "@/components/NewsletterMini";
 import CookiePreferencesButton from "@/components/CookiePreferencesButton";
+import SocialIcon from "@/components/SocialIcon";
+import { socialProfiles } from "@/data/social";
 
 export default function Footer() {
   return (
@@ -45,17 +47,24 @@ export default function Footer() {
                 </a>
               </div>
 
-              <div>
-                Instagram:{" "}
-                <a
-                  href="https://instagram.com/donatellatamburini82.editor"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-ivory/90 transition hover:text-gold"
-                >
-                  @donatellatamburini82.editor
-                </a>
-              </div>
+              {socialProfiles.map((profile) => (
+                <div key={profile.id} className="flex items-start gap-2">
+                  <span className="mt-0.5 shrink-0">
+                    <SocialIcon id={profile.id} size={16} />
+                  </span>
+                  <span className="min-w-0">
+                    {profile.label}:{" "}
+                    <a
+                      href={profile.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="break-words text-ivory/90 transition hover:text-gold"
+                    >
+                      {profile.handle}
+                    </a>
+                  </span>
+                </div>
+              ))}
 
               <div className="pt-3">
                 <a
