@@ -18,6 +18,7 @@ const STATIC_PATHS = [
   "/",
   "/servizi",
   "/chi-sono",
+  "/attestati",
   "/portfolio",
   "/pubblicazioni",
   "/testimonianze",

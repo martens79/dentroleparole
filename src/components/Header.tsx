@@ -17,6 +17,7 @@ const navItems: NavItem[] = [
   { label: "Home", href: "/", kind: "page" },
   { label: "Servizi", href: "/servizi", kind: "anchor" },
   { label: "Chi sono", href: "/chi-sono", kind: "page" },
+  { label: "Attestati", href: "/attestati", kind: "page" },
   { label: "Pubblicazioni", href: "/pubblicazioni", kind: "page" },
   { label: "Portfolio", href: "/portfolio", kind: "page" },
   { label: "Blog", href: "/blog", kind: "page" },
@@ -232,7 +233,7 @@ export default function Header() {
 </Link>
 
             {/* DESKTOP NAV */}
-            <nav className="relative z-10 hidden items-center gap-8 text-sm md:flex">
+            <nav className="relative z-10 hidden items-center gap-3.5 text-sm xl:flex">
               {navItems.map((item) => {
                 const active = isActive(item.href);
 
@@ -241,7 +242,7 @@ export default function Header() {
                     key={item.href}
                     href={item.href}
                     className={[
-                      "relative group nav-link transition-colors duration-300",
+                      "relative group nav-link whitespace-nowrap transition-colors duration-300",
                       active ? "text-[#F3E9D2]" : "text-[#F3E9D2]/80 hover:text-[#F3E9D2]",
                     ].join(" ")}
                   >
@@ -259,7 +260,7 @@ export default function Header() {
                     </span>
 
                     {active ? (
-                      <span className="absolute -right-3 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-[#D4AF37]/80 shadow-[0_0_18px_rgba(212,175,55,0.35)]" />
+                      <span className="absolute -right-2.5 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-[#D4AF37]/80 shadow-[0_0_18px_rgba(212,175,55,0.35)]" />
                     ) : null}
                   </Link>
                 );
@@ -272,7 +273,7 @@ export default function Header() {
               aria-label={open ? "Chiudi menu" : "Apri menu"}
               aria-expanded={open}
               onClick={toggle}
-              className="relative z-10 inline-flex items-center justify-center rounded-2xl border border-gold/25 bg-midnight/40 px-3 py-2 text-ivory/90 backdrop-blur transition hover:border-gold/45 md:hidden"
+              className="relative z-10 inline-flex items-center justify-center rounded-2xl border border-gold/25 bg-midnight/40 px-3 py-2 text-ivory/90 backdrop-blur transition hover:border-gold/45 xl:hidden"
             >
               <span className="text-xs uppercase tracking-[0.18em]">
                 {open ? "Chiudi" : "Menu"}
@@ -285,7 +286,7 @@ export default function Header() {
         <AnimatePresence>
           {open && (
             <motion.div
-              className="fixed inset-0 z-[110] md:hidden"
+              className="fixed inset-0 z-[110] xl:hidden"
               variants={overlayVariants}
               initial="hidden"
               animate="show"
@@ -299,7 +300,7 @@ export default function Header() {
               />
 
               <motion.div
-                className="absolute left-3 right-3 top-3 rounded-3xl border border-gold/25 bg-midnight/90 p-4 shadow-[0_0_60px_rgba(0,0,0,0.7)] backdrop-blur-xl"
+                className="absolute left-3 right-3 top-3 max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain rounded-3xl border border-gold/25 bg-midnight/90 p-4 shadow-[0_0_60px_rgba(0,0,0,0.7)] backdrop-blur-xl"
                 variants={panelVariants}
                 initial="hidden"
                 animate="show"
