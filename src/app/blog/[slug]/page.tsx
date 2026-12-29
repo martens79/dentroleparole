@@ -8,7 +8,7 @@ export const revalidate = 60;
 import { publicClient } from "@/lib/sanity/publicClient";
 import { urlFor } from "@/lib/sanity/image";
 import { POST_BY_SLUG_QUERY, POST_SEO_BY_SLUG_QUERY } from "@/lib/sanity/queries";
-import { SITE_NAME, absoluteUrl } from "@/lib/site";
+import { SITE_NAME, SOCIAL_IMAGE, absoluteUrl } from "@/lib/site";
 
 
 type Post = {
@@ -111,13 +111,13 @@ export async function generateMetadata({
       ...(data.publishedAt ? { publishedTime: data.publishedAt } : {}),
       title,
       description,
-      images: ogImage ? [{ url: ogImage, width: 1200, height: 630 }] : [],
+      images: ogImage ? [{ url: ogImage, width: 1200, height: 630 }] : [SOCIAL_IMAGE],
     },
     twitter: {
-      card: ogImage ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title,
       description,
-      images: ogImage ? [ogImage] : [],
+      images: ogImage ? [ogImage] : [SOCIAL_IMAGE.url],
     },
   };
 }

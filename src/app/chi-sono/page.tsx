@@ -297,7 +297,7 @@ export default function ChiSonoPage() {
 
           <p className="mt-4 max-w-3xl leading-relaxed text-ivory/85">
             Inviami un estratto e dimmi qual è il tuo obiettivo. Ti rispondo
-            entro 24–48 ore con indicazioni chiare.
+            entro 3–5 giorni con indicazioni chiare.
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">

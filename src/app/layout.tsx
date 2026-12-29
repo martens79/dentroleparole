@@ -43,7 +43,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
         <Header />
 
-        <main className="pt-24">
+        <main className="site-main">
           {children}
         </main>
 

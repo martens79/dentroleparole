@@ -66,7 +66,7 @@ export default async function BlogPage() {
                       alt={p.coverImage?.alt || p.title}
                       width={1200}
                       height={700}
-                      className="h-44 w-full object-cover opacity-95 transition group-hover:opacity-100"
+                      className="aspect-video h-auto w-full object-cover opacity-95 transition group-hover:opacity-100"
                     />
                   </div>
                 )}

@@ -72,6 +72,8 @@ export default function NewsletterBox() {
           >
             <input
               type="email"
+              aria-label="Email per la newsletter"
+              autoComplete="email"
               placeholder="Inserisci la tua email"
               required
               value={email}

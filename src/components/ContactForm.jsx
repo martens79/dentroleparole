@@ -152,19 +152,23 @@ export default function ContactForm() {
 <input
   type="text"
   name="_honey"
+  aria-hidden="true"
   tabIndex={-1}
   autoComplete="off"
   className="hidden"
 />
 
       {error ? (
-        <div className="rounded-2xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-ivory/90">
+        <div role="alert" className="rounded-2xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-ivory/90">
           {error}
         </div>
       ) : null}
 
       <input
         name="name"
+        aria-label="Nome e cognome"
+        aria-invalid={!!(touched.name && errors.name)}
+        aria-describedby={touched.name && errors.name ? "contact-name-error" : undefined}
         value={form.name}
         onChange={(e) => setField("name", e.target.value)}
         onBlur={() => touch("name")}
@@ -174,11 +178,14 @@ export default function ContactForm() {
         required
       />
       {touched.name && errors.name ? (
-        <div className="-mt-1 px-1 text-xs text-red-200/90">{errors.name}</div>
+        <div id="contact-name-error" className="-mt-1 px-1 text-xs text-red-200/90">{errors.name}</div>
       ) : null}
 
       <input
         name="email"
+        aria-label="Email"
+        aria-invalid={!!(touched.email && errors.email)}
+        aria-describedby={touched.email && errors.email ? "contact-email-error" : undefined}
         value={form.email}
         onChange={(e) => setField("email", e.target.value)}
         onBlur={() => touch("email")}
@@ -189,11 +196,12 @@ export default function ContactForm() {
         required
       />
       {touched.email && errors.email ? (
-        <div className="-mt-1 px-1 text-xs text-red-200/90">{errors.email}</div>
+        <div id="contact-email-error" className="-mt-1 px-1 text-xs text-red-200/90">{errors.email}</div>
       ) : null}
 
       <input
         name="title"
+        aria-label="Titolo del manoscritto (opzionale)"
         value={form.title}
         onChange={(e) => setField("title", e.target.value)}
         className="w-full rounded-2xl border border-gold/20 bg-night/40 px-4 py-3 text-sm outline-none transition focus:border-gold/45"
@@ -203,6 +211,7 @@ export default function ContactForm() {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <select
           name="genre"
+        aria-label="Genere"
           value={form.genre}
           onChange={(e) => setField("genre", e.target.value)}
           className="w-full rounded-2xl border border-gold/20 bg-night/40 px-4 py-3 text-sm outline-none transition focus:border-gold/45"
@@ -220,6 +229,7 @@ export default function ContactForm() {
 
         <input
           name="words"
+        aria-label="Numero di parole"
           value={form.words}
           onChange={(e) => setField("words", e.target.value)}
           type="number"
@@ -231,6 +241,7 @@ export default function ContactForm() {
 
       <select
         name="goal"
+        aria-label="Obiettivo del libro"
         value={form.goal}
         onChange={(e) => setField("goal", e.target.value)}
         className="w-full rounded-2xl border border-gold/20 bg-night/40 px-4 py-3 text-sm outline-none transition focus:border-gold/45"
@@ -243,6 +254,7 @@ export default function ContactForm() {
 
       <textarea
         name="message"
+        aria-label="Breve descrizione del progetto o note (opzionale)"
         value={form.message}
         onChange={(e) => setField("message", e.target.value)}
         className="min-h-[140px] w-full rounded-2xl border border-gold/20 bg-night/40 px-4 py-3 text-sm outline-none transition focus:border-gold/45"
@@ -250,7 +262,7 @@ export default function ContactForm() {
       />
 
       <div className="mt-2 rounded-2xl border border-gold/20 bg-night/25 p-4">
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row">
           <div className="min-w-0">
             <div className="text-sm font-medium text-ivory/85">
               Estratto (PDF, DOC, DOCX)
@@ -260,7 +272,7 @@ export default function ContactForm() {
               Max <span className="text-gold/80">{MAX_FILE_SIZE_MB} MB</span>.
             </div>
 
-            <div className="mt-3 text-xs">
+            <div className="mt-3 text-xs" aria-live="polite">
               {fileName ? (
                 <div className="truncate text-gold/80">
                   Selezionato: {fileName}
@@ -298,6 +310,7 @@ export default function ContactForm() {
           ref={inputRef}
           type="file"
           name="attachment"
+        aria-label="Estratto del manoscritto (PDF, DOC, DOCX)"
           accept=".pdf,.doc,.docx"
           onChange={onFileChange}
           className="hidden"
