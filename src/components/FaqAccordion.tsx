@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 type FaqItem = {
   q: string;
@@ -12,6 +12,7 @@ type FaqAccordionProps = {
 };
 
 export default function FaqAccordion({ items }: FaqAccordionProps) {
+  const baseId = useId();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -26,6 +27,8 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
           >
             <button
               type="button"
+              aria-expanded={isOpen}
+              aria-controls={`${baseId}-${index}`}
               onClick={() => setOpenIndex(isOpen ? null : index)}
               className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
             >
@@ -42,6 +45,8 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
             </button>
 
             <div
+              id={`${baseId}-${index}`}
+              aria-hidden={!isOpen}
               className={[
                 "grid transition-all duration-300 ease-out",
                 isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",

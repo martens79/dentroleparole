@@ -48,7 +48,7 @@ export default function NewsletterMini() {
 
   if (status === "success") {
     return (
-      <div className="mt-4 rounded-xl border border-gold/25 bg-gold/10 px-4 py-3">
+      <div role="status" className="mt-4 rounded-xl border border-gold/25 bg-gold/10 px-4 py-3">
         <p className="text-sm leading-relaxed text-gold/90">{message}</p>
       </div>
     );
@@ -58,6 +58,8 @@ export default function NewsletterMini() {
     <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-2">
       <input
         type="email"
+        aria-label="Email per la newsletter"
+        autoComplete="email"
         placeholder="La tua email"
         required
         value={email}
@@ -91,7 +93,7 @@ export default function NewsletterMini() {
       </button>
 
       {status === "error" && (
-        <div className="rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3">
+        <div role="alert" className="rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3">
           <p className="text-xs leading-relaxed text-red-300">{message}</p>
         </div>
       )}

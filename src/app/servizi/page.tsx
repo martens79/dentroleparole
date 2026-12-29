@@ -208,7 +208,7 @@ export default function ServiziPage() {
               <article
                 key={service.id}
                 id={service.id}
-                className="scroll-mt-32 rounded-[2rem] border border-gold/22 bg-midnight/55 p-6 backdrop-blur md:p-8"
+                className="rounded-[2rem] border border-gold/22 bg-midnight/55 p-6 backdrop-blur md:p-8"
               >
                 <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
                   <div className="flex min-w-0 items-start gap-4">

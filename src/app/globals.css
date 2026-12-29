@@ -1,5 +1,28 @@
 @import "tailwindcss";
 
+/* Tailwind v4: expose the legacy brand palette as theme tokens. */
+@theme {
+  --color-night: #070A12;
+  --color-midnight: #0B1020;
+  --color-nebula: #1A1333;
+  --color-gold: #D6B36A;
+  --color-ivory: #E9E6DF;
+  --shadow-glow: 0 0 40px rgba(214,179,106,0.15);
+}
+
+/* Keep the fixed navigation, promo strip and in-page links clear of one another. */
+html { --promo-height: 0px; scroll-padding-top: calc(var(--promo-height) + 76px); }
+html:has([data-promo-banner]) { --promo-height: 40px; }
+@media (max-width: 639px) {
+  html:has([data-promo-banner]) { --promo-height: 64px; }
+}
+.site-main { padding-top: calc(var(--promo-height) + 72px); }
+:focus-visible { outline: 2px solid #D6B36A; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .promo-cta { animation: none; }
+}
+
+
 html, body { height: 100%; }
 body { margin: 0; }
 

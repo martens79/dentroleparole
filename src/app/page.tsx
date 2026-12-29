@@ -64,7 +64,7 @@ const services = [
       "Percorso personalizzato per migliorare tecnica e stile: esercizi mirati, feedback sui capitoli, revisione guidata e metodo per arrivare alla fine del libro.",
   },
   {
-    id: "saggistica",
+    id: "editing-saggistica",
     title: "Editing e correzione di bozze per testi di saggistica",
     icon: PenTool,
     shortDesc:
@@ -73,7 +73,7 @@ const services = [
       "Revisione editoriale di saggi, testi divulgativi e contenuti di non-fiction. Intervento su struttura, chiarezza espositiva, coerenza argomentativa, grammatica e uniformità stilistica.",
   },
   {
-    id: "articoli-tesi",
+    id: "tesi-articoli",
     title: "Revisione di articoli, relazioni e tesi",
     icon: GraduationCap,
     shortDesc:
@@ -263,7 +263,7 @@ export default function Home() {
 
             <div className="mt-4 flex flex-wrap gap-3 text-sm text-ivory/75">
               <div className="flex items-center gap-2 rounded-2xl border border-gold/15 bg-midnight/35 px-4 py-2">
-                <span className="text-gold">✓</span> Risposta entro 3-5 giorni
+                <span className="text-gold">✓</span> Risposta entro 3–5 giorni
               </div>
               <div className="flex items-center gap-2 rounded-2xl border border-gold/15 bg-midnight/35 px-4 py-2">
                 <span className="text-gold">✓</span> Estratto 5–10 pagine
@@ -487,7 +487,7 @@ export default function Home() {
 
                 <p className="mt-6 text-center text-sm text-ivory/65">
                   Risposta entro{" "}
-                  <span className="text-ivory/90">3-5 giorni</span>.
+                  <span className="text-ivory/90">3–5 giorni</span>.
                 </p>
 
 

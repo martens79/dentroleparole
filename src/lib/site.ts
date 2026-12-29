@@ -14,6 +14,13 @@ export const SITE_NAME = "Dentro le Parole";
 
 export const DEFAULT_TITLE = "Donatella Tamburini – Editing e servizi editoriali";
 
+export const SOCIAL_IMAGE = {
+  url: `${SITE_URL}/social-image`,
+  width: 1200,
+  height: 630,
+  alt: "Dentro le Parole – Donatella Tamburini, editing e servizi editoriali",
+};
+
 export const DEFAULT_DESCRIPTION =
   "Editing narrativo, correzione di bozze e consulenza per autori. Servizi editoriali professionali.";
 
@@ -49,6 +56,8 @@ export function pageMetadata({
       url,
       title,
       description,
+      images: [SOCIAL_IMAGE],
     },
+    twitter: { card: "summary_large_image", title, description, images: [SOCIAL_IMAGE.url] },
   };
 }

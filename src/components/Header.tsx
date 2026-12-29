@@ -145,7 +145,7 @@ export default function Header() {
 
   const isActive = (href: string) => {
     const [base] = href.split("#");
-    if (href.startsWith("/#")) return path === "/";
+    if (href.startsWith("/#")) return false;
     return base === path;
   };
 
@@ -159,7 +159,7 @@ export default function Header() {
   return (
     <>
       <header
-  className="fixed inset-x-0 top-[34px] z-[100]"
+  className="fixed inset-x-0 top-[var(--promo-height)] z-[100]"
   style={{ transform: "translateZ(0)" }}
 >
         <div className="pointer-events-none absolute inset-x-0 top-0 -z-20 h-24 bg-gradient-to-b from-black/70 via-black/30 to-transparent" />
@@ -241,6 +241,7 @@ export default function Header() {
                   <Link
                     key={item.href}
                     href={item.href}
+                    aria-current={active ? "page" : undefined}
                     className={[
                       "relative group nav-link whitespace-nowrap transition-colors duration-300",
                       active ? "text-[#F3E9D2]" : "text-[#F3E9D2]/80 hover:text-[#F3E9D2]",
@@ -332,6 +333,7 @@ export default function Header() {
                       <motion.div key={item.href} variants={itemVariants}>
                         <Link
                           href={item.href}
+                          aria-current={active ? "page" : undefined}
                           onClick={close}
                           className={[
                             "block rounded-2xl border bg-night/15 px-4 py-3 transition",
@@ -381,7 +383,7 @@ export default function Header() {
                     <div className="font-semibold text-gold">Richiedi una valutazione</div>
 
                     <p className="mt-2 text-sm text-ivory/80">
-                      Invia un estratto (5–10 pagine). Risposta entro 24–48 ore.
+                      Invia un estratto (5–10 pagine). Risposta entro 3–5 giorni.
                     </p>
 
                     <motion.div whileHover={{ scale: 1.015 }} whileTap={{ scale: 0.99 }}>
